@@ -15,6 +15,7 @@ DOMAIN-KEYWORD,weather,DIRECT
 # ===== 银行 / 金融 =====
 # 支付宝香港
 DOMAIN-SUFFIX,alipay.com,DIRECT
+DOMAIN-SUFFIX,alipay.hk,DIRECT
 # 中银香港
 DOMAIN-SUFFIX,bochk.com,DIRECT
 DOMAIN-SUFFIX,etnet.com.hk,DIRECT
