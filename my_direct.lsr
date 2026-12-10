@@ -28,7 +28,7 @@ DOMAIN-SUFFIX,zainvest.group,DIRECT
 DOMAIN-SUFFIX,zajourney.com,DIRECT
 DOMAIN-SUFFIX,za.group,DIRECT
 # 嘉信理财
-DOMAIN-SUFFIX,schwab.com,DIRECT
+# DOMAIN-SUFFIX,schwab.com,DIRECT
 
 # ===== 个人 =====
 # 阿里云服务器
