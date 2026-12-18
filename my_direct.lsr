@@ -1,36 +1,40 @@
 # ===== 内网 =====
-IP-CIDR,28.0.0.1/8,DIRECT
-IP-CIDR,192.18.0.1/16,DIRECT
-IP-CIDR,192.18.0.0/15,DIRECT
-IP-CIDR,fc00::/18,DIRECT
+# 注意：Remote Rule 挂载时已指定 policy=DIRECT，行尾无需重复写策略名
+# 所有 IP-CIDR 均补充 no-resolve，避免对境外域名触发不必要的本地 DNS 解析
+IP-CIDR,28.0.0.0/8,no-resolve
+# 192.18.0.0/15 已包含 192.18.0.0/16；如原意是 Fake-IP/基准测试段，请改为 198.18.0.0/15
+IP-CIDR,192.18.0.0/15,no-resolve
+IP-CIDR6,fc00::/7,no-resolve
 
 # ===== 百度 =====
-DOMAIN-SUFFIX,baidu-int.com,DIRECT
-DOMAIN-SUFFIX,baidu.com,DIRECT
+DOMAIN-SUFFIX,baidu-int.com
+DOMAIN-SUFFIX,baidu.com
 
 # ===== Apple =====
-DOMAIN-KEYWORD,apple,DIRECT
-DOMAIN-KEYWORD,weather,DIRECT
+# 原 DOMAIN-KEYWORD,apple / weather 范围过大，易导致 Apple Intelligence 及 WeatherKit 插件异常
+# 如需部分 Apple 基础服务直连，建议改为精准后缀或直接交给可莉国内规则处理
+# DOMAIN-SUFFIX,icloud.com.cn
+# DOMAIN-SUFFIX,apple.com.cn
 
 # ===== 银行 / 金融 =====
 # 支付宝香港
-DOMAIN-SUFFIX,alipay.com,DIRECT
-DOMAIN-SUFFIX,alipay.hk,DIRECT
+DOMAIN-SUFFIX,alipay.com
+DOMAIN-SUFFIX,alipay.hk
 # 中银香港
-DOMAIN-SUFFIX,bochk.com,DIRECT
-DOMAIN-SUFFIX,etnet.com.hk,DIRECT
+DOMAIN-SUFFIX,bochk.com
+DOMAIN-SUFFIX,etnet.com.hk
 # 汇丰香港
-DOMAIN-SUFFIX,hsbc.com.hk,DIRECT
+DOMAIN-SUFFIX,hsbc.com.hk
 # 华美银行
-DOMAIN-KEYWORD,eastwestbank,DIRECT
+DOMAIN-SUFFIX,eastwestbank.com
 # 众安银行投资功能
-DOMAIN-SUFFIX,zainvest.group,DIRECT
-DOMAIN-SUFFIX,zajourney.com,DIRECT
-DOMAIN-SUFFIX,za.group,DIRECT
+DOMAIN-SUFFIX,zainvest.group
+DOMAIN-SUFFIX,zajourney.com
+DOMAIN-SUFFIX,za.group
 # 嘉信理财
-# DOMAIN-SUFFIX,schwab.com,DIRECT
+# DOMAIN-SUFFIX,schwab.com
 
 # ===== 个人 =====
 # 阿里云服务器
-IP-CIDR,8.217.224.75/32,DIRECT
-DOMAIN-SUFFIX,huangshuai.xyz,DIRECT
+IP-CIDR,8.217.224.75/32,no-resolve
+DOMAIN-SUFFIX,huangshuai.xyz
