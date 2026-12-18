@@ -32,7 +32,7 @@ DOMAIN-SUFFIX,zainvest.group
 DOMAIN-SUFFIX,zajourney.com
 DOMAIN-SUFFIX,za.group
 # 嘉信理财
-# DOMAIN-SUFFIX,schwab.com
+DOMAIN-SUFFIX,schwab.com
 
 # ===== 个人 =====
 # 阿里云服务器
