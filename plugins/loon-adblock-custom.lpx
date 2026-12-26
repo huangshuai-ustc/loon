@@ -1,0 +1,62 @@
+#!name = 自定义去广告
+#!desc = 百度地图 / 小红书 / 美团 / 京东去广告规则、重写与 MITM（由抓包分析生成）
+#!author = Chatlo
+#!system = iOS,iPadOS
+#!date = 2026-12-26
+#!tag = 去广告
+#!type = normal
+
+[Rule]
+# ===== 百度地图 =====
+DOMAIN-SUFFIX,yunxish.com,REJECT
+DOMAIN,cpc-service-square.iggrowth.cn,REJECT
+DOMAIN,afdconf.baidu.com,REJECT
+DOMAIN,map-mobile-opnimg.cdn.bcebos.com,REJECT
+DOMAIN,integralwall.baidu.com,REJECT
+DOMAIN-SUFFIX,qchannel03.cn,REJECT
+DOMAIN-SUFFIX,58iclick.com,REJECT
+DOMAIN,nsclick.baidu.com,REJECT
+# 百度风控/安全组件，如百度系 App 登录验证异常可注释此行
+DOMAIN,sofire.baidu.com,REJECT
+
+# ===== 小红书 =====
+DOMAIN,ads-i10.xhscdn.com,REJECT
+
+# ===== 美团 / 点评 =====
+DOMAIN,dreport.meituan.net,REJECT
+DOMAIN,data-sdk-uuid-log.d.meituan.net,REJECT
+DOMAIN,lx0.meituan.com,REJECT
+DOMAIN,catdot.dianping.com,REJECT
+
+# ===== 京东 =====
+DOMAIN,mllog.jd.com,REJECT
+DOMAIN,perf.m.jd.com,REJECT
+DOMAIN,ccc-x.jd.com,REJECT
+DOMAIN,cltm.jd.com,REJECT
+
+# ===== 通用归因 =====
+DOMAIN,app.appsflyer.com,REJECT
+
+[Rewrite]
+# ===== 百度地图 =====
+^https?://newclient\.map\.baidu\.com/client/crossmarketing/ reject
+^https?://newclient\.map\.baidu\.com/(client/)?imap/ulog/ reject
+^https?://newclient\.map\.baidu\.com/stats/transparent\.gif reject-img
+
+# ===== 小红书 =====
+^https?://edith\.xiaohongshu\.com/api/sns/v1/ads/ reject
+^https?://www\.xiaohongshu\.com/api/sns/v1/(ads/apple/record|tag/ads_engage) reject
+
+# ===== 美团 / 点评 =====
+^https?://flowplus\.meituan\.net/.*/linglong/ reject
+
+# ===== 京东 =====
+# 注意：s1125x2436_ 仅匹配特定分辨率开屏图；更换设备分辨率后需按抓包更新
+^https?://m\.360buyimg\.com/mobilecms/s1125x2436_ reject-img
+# 如京东正常商品详情页视频无法播放，可注释此行
+^https?://storage\.360buyimg\.com/material-video/video/ reject
+
+[Mitm]
+# 凡是 [Rewrite] 中需要匹配 HTTPS 路径的域名，都必须加入 hostname
+# 注：如小红书因证书校验（SSL Pinning）提示网络异常，可移除 edith.xiaohongshu.com
+hostname = newclient.map.baidu.com, edith.xiaohongshu.com, www.xiaohongshu.com, flowplus.meituan.net, m.360buyimg.com, storage.360buyimg.com

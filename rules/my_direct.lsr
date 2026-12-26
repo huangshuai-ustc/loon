@@ -8,7 +8,8 @@ IP-CIDR6,fc00::/7,no-resolve
 
 # ===== 百度 =====
 DOMAIN-SUFFIX,baidu-int.com
-DOMAIN-SUFFIX,baidu.com
+# baidu.com 已由底部 REGION_SPLITTER.lsr 自动直连；放在最高优先级会抢跑百度去广告规则，如需强制直连再取消注释
+# DOMAIN-SUFFIX,baidu.com
 
 # ===== Apple =====
 # 原 DOMAIN-KEYWORD,apple / weather 范围过大，易导致 Apple Intelligence 及 WeatherKit 插件异常

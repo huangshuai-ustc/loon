@@ -1,0 +1,4 @@
+# 个人兜底代理规则（Remote Rule 挂载时已指定 policy=兜底后备策略，行尾无需重复写策略名）
+# 嘉信理财
+DOMAIN-SUFFIX,schwab.com
+
